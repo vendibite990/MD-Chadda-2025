@@ -23,7 +23,6 @@
             android:layout_height="wrap_content"
             android:textSize="28dp"
             android:background="@color/Green"
-            android:layout_below="@+id/logo"
             android:layout_marginRight="50dp"
             android:id="@+id/senser"
             android:layout_marginTop="30dp"
@@ -127,7 +126,8 @@
               android:singleLine="true"
               android:textColor="#000"
               android:textSize="35sp" />
-          <EditText
+
+          <TextView
               android:id="@+id/five"
               android:layout_width="30dp"
               android:layout_height="50dp"
@@ -137,11 +137,12 @@
               android:fontFamily="@font/cantora_one"
               android:gravity="center"
               android:maxLength="1"
-              android:text="S"
               android:singleLine="true"
+              android:text="S"
               android:textColor="#000"
               android:textSize="35sp" />
-          <EditText
+
+          <TextView
               android:id="@+id/six"
               android:layout_width="30dp"
               android:layout_height="50dp"
@@ -151,8 +152,8 @@
               android:fontFamily="@font/cantora_one"
               android:gravity="center"
               android:maxLength="1"
-              android:text="R"
               android:singleLine="true"
+              android:text="R"
               android:textColor="#000"
               android:textSize="35sp" />
 
@@ -310,7 +311,7 @@
             android:layout_gravity="right"
             android:gravity="right"
             android:layout_marginRight="25dp"
-            android:layout_marginBottom="@dimen/V10dp"
+            android:layout_marginBottom="10dp"
             android:textSize="25dp"
             android:layout_alignParentBottom="true"
             android:layout_height="wrap_content"/>

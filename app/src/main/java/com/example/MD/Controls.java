@@ -24,113 +24,38 @@ import java.util.UUID;
 
 public class Controls extends AppCompatActivity {
 
-    Button btnDis;
-    String address = null;
-    TextView lumn,progressBt;
-    private ProgressDialog progress;
-    BluetoothAdapter myBluetooth = null;
-    BluetoothSocket btSocket = null;
-    private boolean isBtConnected = false;
-    static final UUID myUUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        setContentView(R.layout.activity_led_control2);
-        progressBt = findViewById(R.id.progressbt);
-
-        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-
-
-        Intent intent = getIntent();
-//        address = intent.getStringExtra(com.example.MD.Bluetooth.EXTRA_ADDRESS);
-        lumn =  findViewById(R.id.progressbt);
-
-        btnDis = findViewById(R.id.button4);
-
-        new com.example.MD.Controls.ConnectBT().execute();
-
-        btnDis.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick (View v) {
-                Disconnect();
-            }
-        });
-    }
-
-    private void sendSignal ( String number ) {
-        if ( btSocket != null ) {
-            try {
-                btSocket.getOutputStream().write(number.toString().getBytes());
-            } catch (IOException e) {
-                msg("Error");
-            }
-        }
-    }
-
-    private void Disconnect () {
-        if ( btSocket!=null ) {
-            try {
-                btSocket.close();
-            } catch(IOException e) {
-                msg("Error");
-            }
-        }
-
-        finish();
-    }
-
-    private void msg (String s) {
-        Toast.makeText(getApplicationContext(), s, Toast.LENGTH_LONG).show();
-        progressBt.setText(s);
-    }
-
-    private class ConnectBT extends AsyncTask<Void, Void, Void> {
-        private boolean ConnectSuccess = true;
-
+        Button btnDis;
+        TextView progressBt;
+        private ProgressDialog progress;
         @Override
-        protected  void onPreExecute () {
-            progress = ProgressDialog.show(com.example.MD.Controls.this, "Connecting...", "Please Wait!!!");
-        }
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            requestWindowFeature(Window.FEATURE_NO_TITLE);
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                    WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            setContentView(R.layout.activity_led_control2);
+            progressBt = findViewById(R.id.progressbt);
 
-        @Override
-        protected Void doInBackground (Void... devices) {
-            try {
-                if ( btSocket==null || !isBtConnected ) {
-                    myBluetooth = BluetoothAdapter.getDefaultAdapter();
-                    BluetoothDevice dispositive = myBluetooth.getRemoteDevice(address);
-                    btSocket = dispositive.createInsecureRfcommSocketToServiceRecord(myUUID);
-                    BluetoothAdapter.getDefaultAdapter().cancelDiscovery();
-                    btSocket.connect();
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+
+            btnDis = findViewById(R.id.button4);
+
+            btnDis.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Disconnect();
                 }
-            } catch (IOException e) {
-                ConnectSuccess = false;
-            }
-
-            return null;
+            });
         }
 
-        @Override
-        protected void onPostExecute (Void result) {
-            super.onPostExecute(result);
+        private void Disconnect() {
+            finish();
+        }
 
-            if (!ConnectSuccess) {
-                msg("Connection Failed. Try again.");
-                finish();
-            } else {
-                msg("Connected");
-                isBtConnected = true;
-                Intent i = new Intent(getApplicationContext(),MainActivity.class);
-                String bt = progressBt.getText().toString().trim();
-                i.putExtra("Connected",bt);
-                startActivity(i);
-                finish();
-            }
-
-            progress.dismiss();
+        private void msg(String s) {
+            Toast.makeText(getApplicationContext(), s, Toast.LENGTH_LONG).show();
+            progressBt.setText(s);
         }
     }
-}
+
+

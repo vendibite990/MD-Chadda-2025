@@ -1,4 +1,4 @@
-package com.example.MD06;
+package com.example.MD;
 
 public class Orderitem {
     String Itemname,ItemPrice,ItemId;

@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:background="@drawable/terminalbg"
+        android:background="@color/GreenYellow"
         android:orientation="vertical"
         android:padding="20dp"
         android:gravity="center">
@@ -23,7 +23,7 @@
             android:id="@+id/success"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Wi-Fi Connected Successfully"
+            android:text="Enter SSID and Password"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_centerHorizontal="true"
@@ -62,6 +62,12 @@
             android:layout_marginBottom="50dp"
             android:fontFamily="@font/andika" />
 
+        <ImageView
+            android:id="@+id/Backtoadmin"
+            android:layout_width="117dp"
+            android:layout_height="83dp"
+            android:layout_marginRight="200dp"
+            app:srcCompat="@drawable/green_back" />
 
 
     </LinearLayout>

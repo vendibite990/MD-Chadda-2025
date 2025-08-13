@@ -5,110 +5,107 @@
     android:layout_height="match_parent">
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="500dp"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:layout_centerVertical="true"
-        android:orientation="horizontal">
+        android:background="@drawable/gradient"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card1"
-            android:layout_width="270dp"
+
+        <TextView
+            android:id="@+id/cowsnf"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@color/zxing_transparent"
-            app:cardCornerRadius="10dp"
-            app:cardElevation="30dp">
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/edit_text"
-                android:padding="20dp">
-
-                <TextView
-                    android:id="@+id/textView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/amaranth"
-                    android:text="COW"
-                    android:textColor="@color/Black"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:id="@+id/cow_1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/textView"
-                    android:layout_marginTop="5dp"
-                    android:fontFamily="sans-serif-condensed"
-                    android:text="TextView"
-                    android:textColor="@color/Black"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:id="@+id/cow_2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/cow_1"
-                    android:layout_marginTop="5dp"
-                    android:fontFamily="sans-serif-condensed"
-                    android:text="TextView"
-                    android:textColor="@color/Black"
-                    android:textSize="20sp" />
-            </RelativeLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card2"
-            android:layout_width="270dp"
+        <TextView
+            android:id="@+id/cowdensity"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginLeft="20dp"
-            android:background="@color/zxing_transparent"
-            app:cardCornerRadius="10dp"
-            app:cardElevation="30dp">
+            android:layout_below="@id/cowsnf"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/edit_text"
-                android:padding="20dp">
+        <TextView
+            android:id="@+id/cowprotein"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/cowdensity"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
-                <TextView
-                    android:id="@+id/textView2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/amaranth"
-                    android:text="BUFFALO"
-                    android:textColor="@color/Black"
-                    android:textSize="20sp" />
+        <TextView
+            android:id="@+id/cowfat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/cowprotein"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
-                <TextView
-                    android:id="@+id/buffalo_1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/textView2"
-                    android:layout_marginTop="5dp"
-                    android:fontFamily="sans-serif-condensed"
-                    android:text="TextView"
-                    android:textColor="@color/Black"
-                    android:textSize="20sp" />
+        <TextView
+            android:id="@+id/buffalosnf"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
-                <TextView
-                    android:id="@+id/buffalo_2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/buffalo_1"
-                    android:layout_marginTop="5dp"
-                    android:fontFamily="sans-serif-condensed"
-                    android:text="TextView"
-                    android:textColor="@color/Black"
-                    android:textSize="20sp" />
-            </RelativeLayout>
+        <TextView
+            android:id="@+id/buffalodensity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/buffalosnf"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
-        </androidx.cardview.widget.CardView>
+        <TextView
+            android:id="@+id/buffaloprotein"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/buffalodensity"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
 
+        <TextView
+            android:id="@+id/buffalofat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/buffaloprotein"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="sans-serif-condensed"
+            android:text="TextView"
+            android:textColor="@color/Black"
+            android:textSize="40sp" />
     </LinearLayout>
 
 </RelativeLayout>

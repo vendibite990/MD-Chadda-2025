@@ -1,8 +1,7 @@
 package com.example.MD;
 
-import androidx.appcompat.app.AlertDialog;
-import androidx.multidex.MultiDex;
-import androidx.multidex.MultiDexApplication;
+import static com.example.MD.Menu.hasordecode;
+import static com.example.MD.Menu.hasordecodeliststock;
 
 import android.app.Dialog;
 import android.app.ProgressDialog;
@@ -28,17 +27,21 @@ import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import com.android.volley.DefaultRetryPolicy;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.MD.utils.SSLUtils;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-//import com.macroyau.blue2serial.BluetoothDeviceListDialog;
-//import com.macroyau.blue2serial.BluetoothSerial;
-//import com.macroyau.blue2serial.BluetoothSerialListener;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -49,29 +52,14 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.text.BreakIterator;
 import java.util.Iterator;
-import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import static com.example.MD.Menu.hasordecodeliststock;
-
-import pl.droidsonroids.gif.GifImageView;
-//import static com.example.MD.MainActivity.bluetoothSerialmain;
-import static com.example.MD.Menu.hasordecode;
-
-import com.android.volley.DefaultRetryPolicy;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.toolbox.StringRequest;
-import com.android.volley.toolbox.Volley;
-import com.example.MD.utils.SSLUtils;
-
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import javax.net.ssl.HttpsURLConnection;
 
-public class  TerminalActivity extends AppCompatActivity {
+import pl.droidsonroids.gif.GifImageView;
+
+public class TerminalActivity extends AppCompatActivity {
     TextView display;
     private ScrollView svTerminal;
     private TextView tvTerminal;
@@ -558,7 +546,7 @@ public class  TerminalActivity extends AppCompatActivity {
                         orderlist = new Dialog(context);
                         orderlist.requestWindowFeature(Window.FEATURE_NO_TITLE);
                         orderlist.setContentView(R.layout.ordernamelist);
-                        orderlist.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+                        orderlist.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
                         orderlist.setCancelable(true);
 
                         WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
@@ -1154,7 +1142,7 @@ public class  TerminalActivity extends AppCompatActivity {
                 orderlist = new Dialog(this);
                 orderlist.requestWindowFeature(Window.FEATURE_NO_TITLE);
                 orderlist.setContentView(R.layout.ordernamelist);
-                orderlist.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+                orderlist.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
                 orderlist.setCancelable(true);
 
                 WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
